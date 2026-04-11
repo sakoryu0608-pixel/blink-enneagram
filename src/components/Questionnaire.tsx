@@ -4,9 +4,10 @@ import { ENNEAGRAM_TYPES, ANSWER_OPTIONS } from '../constants';
 
 interface QuestionnaireProps {
   onComplete: (scores: Scores) => void;
+  onBackToTop: () => void;
 }
 
-const Questionnaire: React.FC<QuestionnaireProps> = ({ onComplete }) => {
+const Questionnaire: React.FC<QuestionnaireProps> = ({ onComplete, onBackToTop }) => {
   const [currentTypeIndex, setCurrentTypeIndex] = useState(0);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<{ [key: string]: number }>({});
@@ -87,7 +88,7 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ onComplete }) => {
       {/* Header */}
       <div style={{ textAlign: 'center', marginBottom: 24 }}>
         <h1 style={{ fontSize: 22, fontWeight: 'bold', background: 'linear-gradient(135deg, #7c3aed, #4f46e5)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-          BLINK式エニアグラム診断
+          BLINK式エニアグラム診断（しっかりver）
         </h1>
       </div>
 
@@ -152,22 +153,44 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ onComplete }) => {
       </div>
 
       {/* Navigation */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <button
-          onClick={handleBack}
-          disabled={isFirstQuestion || isTransitioning}
-          style={{
-            background: 'none',
-            border: 'none',
-            color: isFirstQuestion ? '#cbd5e1' : '#64748b',
-            fontWeight: 600,
-            fontSize: 14,
-            cursor: isFirstQuestion ? 'not-allowed' : 'pointer',
-            padding: '8px 16px',
-          }}
-        >
-          ← 前に戻る
-        </button>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <button
+            onClick={onBackToTop}
+            style={{
+              background: '#f1f5f9',
+              color: '#475569',
+              border: 'none',
+              borderRadius: 50,
+              fontWeight: 600,
+              fontSize: 14,
+              cursor: 'pointer',
+              padding: '8px 16px',
+              transition: 'background 0.2s',
+            }}
+            onMouseEnter={e => (e.currentTarget.style.background = '#e2e8f0')}
+            onMouseLeave={e => (e.currentTarget.style.background = '#f1f5f9')}
+          >
+            TOPへ戻る
+          </button>
+          <button
+            onClick={handleBack}
+            disabled={isFirstQuestion || isTransitioning}
+            style={{
+              background: isFirstQuestion ? '#f1f5f9' : '#6366f1',
+              color: isFirstQuestion ? '#cbd5e1' : 'white',
+              border: 'none',
+              borderRadius: 50,
+              fontWeight: 600,
+              fontSize: 14,
+              cursor: isFirstQuestion ? 'not-allowed' : 'pointer',
+              padding: '8px 20px',
+              transition: 'background 0.2s',
+            }}
+          >
+            ← 1つ前に戻る
+          </button>
+        </div>
         <span style={{ fontSize: 12, color: '#94a3b8' }}>
           タイプ {currentTypeIndex + 1}/9
         </span>

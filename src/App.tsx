@@ -7,8 +7,12 @@ import Results from './components/Results';
 export default function App() {
   const [appState, setAppState] = useState<AppState>(AppState.Introduction);
   const [scores, setScores] = useState<Scores>({});
+  const [userName, setUserName] = useState<string>('');
 
-  const handleStart = () => setAppState(AppState.Questionnaire);
+  const handleStart = (name: string) => {
+    setUserName(name);
+    setAppState(AppState.Questionnaire);
+  };
 
   const handleComplete = (finalScores: Scores) => {
     setScores(finalScores);
@@ -16,6 +20,13 @@ export default function App() {
   };
 
   const handleRestart = () => {
+    setScores({});
+    setUserName('');
+    setAppState(AppState.Introduction);
+  };
+
+  // TOPへ戻る（質問画面から）
+  const handleBackToTop = () => {
     setScores({});
     setAppState(AppState.Introduction);
   };
@@ -26,10 +37,10 @@ export default function App() {
         <Introduction onStart={handleStart} />
       )}
       {appState === AppState.Questionnaire && (
-        <Questionnaire onComplete={handleComplete} />
+        <Questionnaire onComplete={handleComplete} onBackToTop={handleBackToTop} />
       )}
       {appState === AppState.Results && (
-        <Results scores={scores} onRestart={handleRestart} />
+        <Results scores={scores} onRestart={handleRestart} userName={userName} />
       )}
     </div>
   );
