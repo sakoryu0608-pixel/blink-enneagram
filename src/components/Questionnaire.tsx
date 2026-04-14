@@ -87,9 +87,12 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ onComplete, onBackToTop }
     <div style={{ maxWidth: 720, margin: '0 auto', padding: '32px 16px' }}>
       {/* Header */}
       <div style={{ textAlign: 'center', marginBottom: 24 }}>
-        <h1 style={{ fontSize: 22, fontWeight: 'bold', background: 'linear-gradient(135deg, #7c3aed, #4f46e5)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-          BLINK式エニアグラム診断（しっかりver）
+        <h1 style={{ fontSize: 24, fontWeight: 'bold', background: 'linear-gradient(135deg, #7c3aed, #4f46e5)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', marginBottom: 4 }}>
+          九つの大罪診断
         </h1>
+        <p style={{ fontSize: 14, color: '#7c3aed', fontWeight: 600 }}>
+          ～BLINK式エニアグラム診断～
+        </p>
       </div>
 
       {/* Progress */}
